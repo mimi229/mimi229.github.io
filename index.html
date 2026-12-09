@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika Feng</title>
+<meta name="description" content="Mika Feng, Ph.D. student at Tohoku University. Face anti-spoofing, vision foundation models and vision-language models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, precise academic homepage; reads in ten seconds for a recruiter.
+IDEA: a ViT patch grid, the way Mika's models see a face, as the signature mark.
+PICTURE: 14x14 patch grid with a few attended patches lit, beside the name.
+COLOUR and TYPE: white / deep ink, Tohoku violet accent, Hanken Grotesk.
+LAYOUT: header band with name + grid, then one reading column of sections.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0d14);--ink:light-dark(#16131c,#ece9f2);--mute:light-dark(#5d5868,#a7a1b3);
+--line:light-dark(#e6e2ec,#2a2533);--acc:light-dark(#5b2a86,#c9a6ee);--soft:light-dark(#f4effa,#1b1624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+a:hover{border-bottom-color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;min-height:52px;padding-block:8px}
+nav b{font-weight:700;margin-right:auto}
+nav a{color:var(--ink);border:0;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--acc)}
+header{background:var(--soft);border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:center;padding-block:clamp(36px,6vw,72px)}
+h1{font-weight:300;font-size:clamp(40px,6vw,58px);line-height:1.05;margin:0 0 6px;letter-spacing:-.5px}
+.jp{font-size:18px;color:var(--mute);margin:0 0 18px}
+.role{font-size:18px;margin:0 0 4px}
+.aff{color:var(--mute);margin:0 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;color:var(--ink)}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+.mail{margin:14px 0 0;font-size:15px;color:var(--mute)}
+.grid{width:100%;aspect-ratio:1;display:block}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+section{padding:40px 0 8px}
+h2{font-size:26px;font-weight:600;line-height:1.15;margin:0 0 16px}
+.bio p{margin:0 0 12px;max-width:68ch}
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pub{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px}
+.venue{font-weight:700;color:var(--acc);font-size:15px;line-height:1.3}
+.venue span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ttl{font-weight:600;margin:0 0 4px;line-height:1.35}
+.au{margin:0 0 4px;color:var(--mute);font-size:15px}
+.au b{color:var(--ink)}
+.desc{margin:0 0 6px;font-size:15px}
+.pl{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.note{font-size:15px;color:var(--mute);margin:14px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.items{list-style:none;padding:0;margin:0}
+.items li{padding:8px 0;border-bottom:1px solid var(--line)}
+.items small{display:block;color:var(--mute);font-size:14px}
+.edu .r{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.edu .r span:last-child{color:var(--mute);white-space:nowrap}
+footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:700px){
+ header .wrap{grid-template-columns:1fr;gap:24px}
+ .gbox{max-width:200px}
+ .two{grid-template-columns:1fr}
+ .pub{grid-template-columns:1fr;gap:6px}
+ .news li{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:no-preference){.grid rect.on{animation:glow 3.2s ease-in-out infinite alternate}}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Mika Feng</b>
+<a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#honors">Honors</a><a href="#education">Education</a>
+</div></nav>
+
+<header><div class="wrap">
+ <div>
+  <h1>Mika Feng</h1>
+  <p class="jp">馮 美賀</p>
+  <p class="role">Ph.D. Student, Graduate School of Information Sciences</p>
+  <p class="aff">Tohoku University, Sendai, Japan · Computer Structures Laboratory (Aoki–Ito Lab)</p>
+  <div class="links">
+   <a href="https://scholar.google.com/citations?user=Y1Xgk_oAAAAJ">Google Scholar</a>
+   <a href="Mika_Feng_CV.pdf">CV (PDF)</a>
+   <a href="https://www.aoki.ecei.tohoku.ac.jp/en/members/9/">Lab profile</a>
+  </div>
+  <p class="mail">mika.feng.p6 [at] dc.tohoku.ac.jp</p>
+ </div>
+ <div class="gbox">
+  <svg class="grid" id="patches" viewBox="0 0 140 140" role="img" aria-label="A grid of Vision Transformer patches with a few highlighted"></svg>
+  <div class="cap">ViT patches, attended</div>
+ </div>
+</div></header>
+
+<main class="wrap">
+<section id="about" class="bio">
+ <h2>About</h2>
+ <p>I am a first-year Ph.D. student at Tohoku University, advised by Prof. Takafumi Aoki and Assoc. Prof. Koichi Ito. My research is in computer vision and biometrics, especially <b>face anti-spoofing</b> (presentation attack detection) and <b>domain generalization</b>.</p>
+ <p>I study how to adapt vision foundation models such as DINOv2 and Vision Transformers with parameter-efficient methods like visual prompt tuning. I am currently working on <b>vision-language alignment in vision-language models (VLMs)</b>.</p>
+ <p>I am supported by the JST BOOST Next-Generation AI Program. I speak Japanese, English and Chinese.</p>
+</section>
+
+<section id="news">
+ <h2>News</h2>
+ <ul class="news" id="newsList"></ul>
+</section>
+
+<section id="publications">
+ <h2>Publications</h2>
+ <div id="pubList"></div>
+ <p class="note">Also 9 domestic presentations in Japan (2024–2026), including MIRU, ViEW, IEICE Biometrics and SCIS.</p>
+</section>
+
+<section id="honors">
+ <div class="two">
+  <div><h2>Honors and awards</h2><ul class="items" id="awardList"></ul></div>
+  <div><h2>Fellowships</h2><ul class="items" id="fellowList"></ul></div>
+ </div>
+</section>
+
+<section id="education" class="edu">
+ <h2>Education</h2>
+ <div class="r"><span><b>Ph.D. in Information Sciences</b>, Tohoku University</span><span>2026 – 2029 (expected)</span></div>
+ <div class="r"><span><b>M.S. in Information Sciences</b>, Tohoku University</span><span>2024 – 2026</span></div>
+ <div class="r"><span><b>B.Eng. in Electrical, Information and Physics Engineering</b>, Tohoku University</span><span>2020 – 2024</span></div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Mika Feng · Last updated December 2026</div></footer>
+
+<script>
+{
+const news=[
+ ["Dec 2026","Presenting at ViEW 2026."],
+ ["Aug 2026","Received the MIRU Student Encouragement Award."],
+ ["Jun 2026","Paper on benchmarking vision foundation models for face anti-spoofing presented at CVPR 2026 Workshops."],
+ ["2026","DINO-VPT accepted to IJCB 2026."],
+ ["Apr 2026","Started my Ph.D. at Tohoku University, supported by JST BOOST."],
+ ["Dec 2025","Received the IEEE Sendai Section Student Awards, Best Paper Prize."],
+ ["Oct 2025","Paper on optimizing DINOv2 with registers presented at ICCV 2025 Workshops."],
+ ["Jun 2025","Paper presented at the CVPR 2025 Women in Computer Vision workshop, with a WiCV travel grant."]
+];
+const pubs=[
+ {v:"IJCB 2026",s:"IEEE/IAPR Int. Joint Conf. on Biometrics",t:"DINO-VPT: Hierarchical Visual Prompt Tuning for Joint Physical-Digital Face Anti-Spoofing",a:"P. Gallin-Martel, <b>M. Feng</b>, K. Ito, T. Aoki",
+  d:"Hierarchical visual prompt tuning on a DINOv2 ViT-B/14 backbone; average ACER on UniAttackData Protocol 2 drops from 9.77% to 0.63%.",
+  l:[["arXiv","https://arxiv.org/abs/2607.20900"]]},
+ {v:"CVPRW 2026",s:"CVPR Workshops (Biometrics)",t:"Benchmarking Vision Foundation Models for Domain-Generalizable Face Anti-Spoofing",a:"<b>M. Feng</b>, P. Gallin-Martel, K. Ito, T. Aoki",
+  d:"Benchmarks 15 pre-trained vision foundation models; DINOv2 with registers reaches 97.66% average AUC on the MICO cross-dataset protocol.",
+  l:[["Paper","https://openaccess.thecvf.com/content/CVPR2026W/BIOM2026/html/Feng_Benchmarking_Vision_Foundation_Models_for_Domain-Generalizable_Face_Anti-Spoofing_CVPRW_2026_paper.html"],["Project page","https://gsisaoki.github.io/FAS-VFMbenchmark-CVPRW2026/"]]},
+ {v:"ICCVW 2025",s:"ICCV Workshops (FAS)",t:"Optimizing DINOv2 with Registers for Face Anti-Spoofing",a:"<b>M. Feng</b>, P. Gallin-Martel, K. Ito, T. Aoki",
+  d:"Focuses the attention of DINOv2 with registers on subtle live-versus-spoof cues; evaluated on the ICCV 2025 FAS challenge data and SiW.",
+  l:[["Paper","https://openaccess.thecvf.com/content/ICCV2025W/FAS2025/html/Feng_Optimizing_DINOv2_with_Registers_for_Face_Anti-Spoofing_ICCVW_2025_paper.html"],["Project page","https://gsisaoki.github.io/FAS-DINOv2-ICCVW/"]]},
+ {v:"CVPRW 2025",s:"CVPR Workshops (WiCV)",t:"Leveraging Intermediate Features of Vision Transformer for Face Anti-Spoofing",a:"<b>M. Feng</b>, K. Ito, T. Aoki, T. Ohki, M. Nishigaki",
+  d:"Uses intermediate ViT features for both training loss and inference score, with face-specific and patch-wise augmentation; evaluated on OULU-NPU and SiW.",
+  l:[["Paper","https://openaccess.thecvf.com/content/CVPR2025W/WiCV/html/Feng_Leveraging_Intermediate_Features_of_Vision_Transformer_for_Face_Anti-Spoofing_CVPRW_2025_paper.html"],["Project page","https://gsisaoki.github.io/FAS-ViT-CVPRW/"]]}
+];
+const awards=[
+ ["MIRU Student Encouragement Award","Aug 2026"],
+ ["IEEE Sendai Section Student Awards, Best Paper Prize","Dec 2025"],
+ ["SBRA Excellent Presentation Award","Sep 2025"],
+ ["MIRU Student Encouragement Award","Aug 2025"],
+ ["WiCV@CVPR 2025 Travel Grant (USD 2,300)","May 2025"]
+];
+const fellows=[
+ ["JST BOOST Fellowship, Next-Generation AI Program","Tohoku University · Apr 2026 – present"],
+ ["Doctoral Fellow, Division for Interdisciplinary Advanced Research and Education (DIARE)","Tohoku University · Apr 2026 – present"],
+ ["WISE Program for Artificial Intelligence and Electronics (AIE)","Tohoku University · Apr 2026 – present"]
+];
+document.getElementById('newsList').innerHTML=news.map(n=>`<li><time>${n[0]}</time><span>${n[1]}</span></li>`).join('');
+document.getElementById('pubList').innerHTML=pubs.map(p=>`<div class="pub"><div class="venue">${p.v}<span>${p.s}</span></div><div><p class="ttl">${p.t}</p><p class="au">${p.a}</p><p class="desc">${p.d}</p><div class="pl">${p.l.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('')}</div></div></div>`).join('');
+const li=a=>a.map(x=>`<li>${x[0]}<small>${x[1]}</small></li>`).join('');
+document.getElementById('awardList').innerHTML=li(awards);
+document.getElementById('fellowList').innerHTML=li(fellows);
+/* ViT patch grid: 14x14, a face-shaped oval of patches, a few lit as "attended" */
+const svg=document.getElementById('patches'),N=14,c=10;let r='';
+const lit=new Set(['4,5','5,5','8,5','9,5','6,8','7,8','5,10','6,10','7,10','8,10','3,7','10,7']);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+ const dx=(x+.5-7)/4.6,dy=(y+.5-7)/6.2,face=dx*dx+dy*dy<1,on=face&&lit.has(x+','+y);
+ const fill=on?'var(--acc)':face?'color-mix(in srgb,var(--acc) 22%,var(--bg))':'color-mix(in srgb,var(--ink) 7%,var(--bg))';
+ r+=`<rect ${on?'class="on" style="animation-delay:'+((x*7+y*3)%10)/5+'s"':''} x="${x*c+1}" y="${y*c+1}" width="${c-2}" height="${c-2}" rx="1.5" fill="${fill}"/>`;
+}
+svg.innerHTML=r;
+}
+</script>
+</body>
+</html>
