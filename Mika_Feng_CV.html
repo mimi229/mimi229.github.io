@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Mika Feng - CV</title>
+<style>
+@page { size: A4; margin: 11mm 13mm; }
+body { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-size: 9pt; line-height: 1.25; color:#111; }
+h1 { font-size: 19pt; margin: 0 0 2px; letter-spacing: .5px; }
+.sub { margin: 0 0 1px; }
+h2 { font-size: 10.8pt; text-transform: uppercase; letter-spacing: .6px; border-bottom: 1px solid #333; margin: 8px 0 3px; padding-bottom: 1px; }
+ul, ol { margin: 2px 0 2px 16px; padding: 0; } li { margin: 1.5px 0; }
+.row { display:flex; justify-content:space-between; } .row b{font-weight:700} .row span:last-child{white-space:nowrap;padding-left:10px}
+a { color:#1a4f8b; text-decoration:none; }
+p { margin: 2px 0; }
+</style></head><body>
+<h1>Mika Feng</h1>
+<p class="sub">Ph.D. Student, Graduate School of Information Sciences, Tohoku University, Sendai, Japan</p>
+<p class="sub">mika.feng.p6@dc.tohoku.ac.jp &nbsp;|&nbsp; <a href="https://scholar.google.com/citations?user=Y1Xgk_oAAAAJ">Google Scholar</a> &nbsp;|&nbsp; <a href="https://www.aoki.ecei.tohoku.ac.jp/en/members/9/">Lab profile</a></p>
+
+<h2>Research Interests</h2>
+<p>Computer vision and biometrics: face anti-spoofing (presentation attack detection), domain generalization, and adapting vision foundation models (DINOv2, Vision Transformers) with parameter-efficient methods such as visual prompt tuning. Currently working on vision-language alignment in vision-language models (VLMs).</p>
+
+<h2>Education</h2>
+<div class="row"><span><b>Ph.D. in Information Sciences</b>, Graduate School of Information Sciences, Tohoku University</span><span>Apr 2026 – Mar 2029 (expected)</span></div>
+<ul><li>Computer Structures Laboratory (Advisors: Prof. Takafumi Aoki, Assoc. Prof. Koichi Ito)</li></ul>
+<div class="row"><span><b>M.S. in Information Sciences</b>, Graduate School of Information Sciences, Tohoku University</span><span>Apr 2024 – Mar 2026</span></div>
+<div class="row"><span><b>B.Eng. in Electrical, Information and Physics Engineering</b>, School of Engineering, Tohoku University</span><span>Apr 2020 – Mar 2024</span></div>
+
+<h2>Research Experience</h2>
+<div class="row"><span><b>Student Researcher</b>, Computer Structures Laboratory, Tohoku University (B.Eng., M.S., and Ph.D. research)</span><span>Jan 2023 – Present</span></div>
+<ul>
+<li>Proposed DINO-VPT, hierarchical visual prompt tuning on a DINOv2 ViT-B/14 backbone for joint physical–digital face anti-spoofing; reduced average ACER on UniAttackData Protocol 2 from 9.77% to 0.63% (IJCB 2026).</li>
+<li>Benchmarked 15 pre-trained vision foundation models for domain-generalizable face anti-spoofing; DINOv2 with registers reached 97.66% average AUC on the MICO cross-dataset protocol (CVPRW 2026, first author).</li>
+<li>Optimized DINOv2 with registers for face anti-spoofing, focusing attention on subtle live-vs-spoof cues; evaluated on the ICCV 2025 FAS challenge data and SiW (ICCVW 2025, first author).</li>
+<li>Used intermediate ViT features for both training loss and inference score, with face-specific and patch-wise data augmentation; evaluated on OULU-NPU and SiW (CVPRW 2025, first author).</li>
+<li>Collaborated with Shizuoka University (Prof. Tetsushi Ohki, Prof. Masakatsu Nishigaki) on biometric security.</li>
+</ul>
+
+<h2>Publications</h2>
+<p><b>International Conferences and Workshops (peer-reviewed)</b></p>
+<ol>
+<li>P. Gallin-Martel, <b>M. Feng</b>, K. Ito, T. Aoki, "DINO-VPT: Hierarchical Visual Prompt Tuning for Joint Physical-Digital Face Anti-Spoofing," <i>IEEE/IAPR International Joint Conference on Biometrics (IJCB)</i>, 2026. <a href="https://arxiv.org/abs/2607.20900">arXiv:2607.20900</a></li>
+<li><b>M. Feng</b>, P. Gallin-Martel, K. Ito, T. Aoki, "Benchmarking Vision Foundation Models for Domain-Generalizable Face Anti-Spoofing," <i>IEEE/CVF CVPR Workshops (CVPRW)</i>, pp. 1567–1576, Jun. 2026. <a href="https://openaccess.thecvf.com/content/CVPR2026W/BIOM2026/html/Feng_Benchmarking_Vision_Foundation_Models_for_Domain-Generalizable_Face_Anti-Spoofing_CVPRW_2026_paper.html">CVF Open Access</a> · <a href="https://gsisaoki.github.io/FAS-VFMbenchmark-CVPRW2026/">Project page</a></li>
+<li><b>M. Feng</b>, P. Gallin-Martel, K. Ito, T. Aoki, "Optimizing DINOv2 with Registers for Face Anti-Spoofing," <i>IEEE/CVF ICCV Workshops (ICCVW)</i>, pp. 3287–3293, Oct. 2025. <a href="https://openaccess.thecvf.com/content/ICCV2025W/FAS2025/html/Feng_Optimizing_DINOv2_with_Registers_for_Face_Anti-Spoofing_ICCVW_2025_paper.html">CVF Open Access</a> · <a href="https://gsisaoki.github.io/FAS-DINOv2-ICCVW/">Project page</a></li>
+<li><b>M. Feng</b>, K. Ito, T. Aoki, T. Ohki, M. Nishigaki, "Leveraging Intermediate Features of Vision Transformer for Face Anti-Spoofing," <i>IEEE/CVF CVPR Workshops (CVPRW), Women in Computer Vision (WiCV)</i>, pp. 3503–3511, Jun. 2025. <a href="https://openaccess.thecvf.com/content/CVPR2025W/WiCV/html/Feng_Leveraging_Intermediate_Features_of_Vision_Transformer_for_Face_Anti-Spoofing_CVPRW_2025_paper.html">CVF Open Access</a> · <a href="https://gsisaoki.github.io/FAS-ViT-CVPRW/">Project page</a></li>
+</ol>
+<p><b>Domestic Conferences (Japan):</b> 9 presentations (2024–2026), including MIRU, ViEW, IEICE Biometrics, and SCIS.</p>
+
+<h2>Honors and Awards</h2>
+<ul>
+<li>MIRU Student Encouragement Award, Aug 2026</li>
+<li>IEEE Sendai Section Student Awards, The Best Paper Prize, Dec 2025</li>
+<li>SBRA Excellent Presentation Award, Sep 2025</li>
+<li>MIRU Student Encouragement Award, Aug 2025</li>
+<li>WiCV@CVPR 2025 Travel Grant (USD 2,300), May 2025</li>
+</ul>
+
+<h2>Fellowships</h2>
+<ul>
+<li>JST BOOST Fellowship, Next-Generation AI Program (JPMJBS2421), Tohoku University, Apr 2026 – present</li>
+<li>Doctoral Fellow, Division for Interdisciplinary Advanced Research and Education (DIARE), Tohoku University, Apr 2026 – present</li>
+<li>WISE Program for Artificial Intelligence and Electronics (AIE), Tohoku University, Apr 2026 – present</li>
+</ul>
+
+<h2>Skills</h2>
+<ul>
+<li><b>Programming:</b> Python (proficient, daily research use); C, C#, F#, Java, SQL, HTML/CSS, JavaScript, TypeScript (coursework)</li>
+<li><b>ML / CV:</b> PyTorch, Vision Transformers, foundation-model and VLM fine-tuning (DINOv2, visual prompt tuning, vision-language alignment)</li>
+<li><b>Languages:</b> Japanese (native), English (professional working proficiency; TOEIC 905), Chinese (conversational)</li>
+</ul>
+</body></html>
