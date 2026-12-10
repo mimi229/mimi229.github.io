@@ -13,17 +13,14 @@
 VOICE: calm, precise academic homepage; reads in ten seconds for a recruiter.
 IDEA: a ViT patch grid, the way Mika's models see a face, as the signature mark.
 PICTURE: 14x14 patch grid with a few attended patches lit, beside the name.
-COLOUR and TYPE: autumn palette (beige ground, olive, mustard, brick red), Hanken Grotesk.
+COLOUR and TYPE: pale yellow-beige ground, olive, one mustard accent, light only. Hanken Grotesk.
 LAYOUT: header band with name + grid, then one reading column of sections.
 */
-:root{color-scheme:light dark;
---bg:light-dark(#fbf7ef,#1b1c14);--ink:light-dark(#2f2a20,#efe7d6);--mute:light-dark(#6f6655,#b5ab96);
---line:light-dark(#e7dcc6,#34352a);--acc:light-dark(#5f6b2f,#b8c27a);--soft:light-dark(#efe4cf,#24261b);
---mus:light-dark(#c9962a,#dcae4a);--red:light-dark(#a3412b,#d9765c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fbf6e6;--ink:#1f1d12;--mute:#575239;--line:#e8dfc4;--acc:#5f6b2f;--soft:#f4ecd2;--mus:#c9962a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 a{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 a:hover{border-bottom-color:var(--acc)}
 a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
@@ -53,7 +50,7 @@ h2::after{content:"";display:block;width:28px;height:3px;border-radius:2px;backg
 .news li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
 .news time{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .pub{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px}
-.venue{font-weight:700;color:var(--red);font-size:15px;line-height:1.3}
+.venue{font-weight:700;color:var(--acc);font-size:15px;line-height:1.3}
 .venue span{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .ttl{font-weight:600;margin:0 0 4px;line-height:1.35}
 .au{margin:0 0 4px;color:var(--mute);font-size:15px}
@@ -187,7 +184,7 @@ const svg=document.getElementById('patches'),N=14,c=10;let r='';
 const lit=new Set(['4,5','5,5','8,5','9,5','6,8','7,8','5,10','6,10','7,10','8,10','3,7','10,7']);
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){
  const dx=(x+.5-7)/4.6,dy=(y+.5-7)/6.2,face=dx*dx+dy*dy<1,on=face&&lit.has(x+','+y);
- const fill=on?((x+y)%3?'var(--mus)':'var(--red)'):face?'color-mix(in srgb,var(--acc) 45%,var(--bg))':'color-mix(in srgb,var(--acc) 12%,var(--bg))';
+ const fill=on?'var(--mus)':face?'color-mix(in srgb,var(--acc) 45%,var(--bg))':'color-mix(in srgb,var(--acc) 12%,var(--bg))';
  r+=`<rect ${on?'class="on" style="animation-delay:'+((x*7+y*3)%10)/5+'s"':''} x="${x*c+1}" y="${y*c+1}" width="${c-2}" height="${c-2}" rx="1.5" fill="${fill}"/>`;
 }
 svg.innerHTML=r;
